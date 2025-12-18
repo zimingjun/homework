@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的QQ空间 - 个人主页</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>QQ空间</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i>主页</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i>个人中心</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i>相册</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i>留言板</a></li>
+                    <li><a href="#"><i class="fas fa-heart"></i>说说</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="assert/用户头像.png" alt="用户头像">
+                </div>
+                <span class="user-name">屠子怡</span>
+                <div class="dropdown">
+                    <i class="fas fa-caret-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="#"><i class="fas fa-cog"></i>设置</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i>退出</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <!-- 个人资料卡片 -->
+            <div class="profile-card">
+                <div class="profile-bg">
+                    <img src="assert/天气.jpg" alt="背景图片">
+                </div>
+                <div class="profile-avatar">
+                    <img src="assert/用户头像.png" alt="用户头像">
+                </div>
+                <div class="profile-info">
+                    <h3>屠子怡</h3>
+                    <p class="profile-desc">生活不止眼前的苟且，还有诗和远方</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">128</span>
+                            <span class="stat-label">说说</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">56</span>
+                            <span class="stat-label">相册</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">好友</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 好友列表 -->
+            <div class="friends-section">
+                <h4><i class="fas fa-users"></i> 好友列表</h4>
+                <div class="friends-list">
+                    <div class="friend-item">
+                        <img src="assert/小红.png" alt="好友头像">
+                        <span>小红</span>
+                    </div>
+                    <div class="friend-item">
+                        <img src="assert/小刚.png" alt="好友头像">
+                        <span>小刚</span>
+                    </div>
+                    <div class="friend-item">
+                        <img src="assert/小李.png" alt="好友头像">
+                        <span>小李</span>
+                    </div>
+                    <div class="friend-item">
+                        <img src="assert/小王.png" alt="好友头像">
+                        <span>小王</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐内容 -->
+            <div class="recommend-section">
+                <h4><i class="fas fa-fire"></i> 热门推荐</h4>
+                <div class="recommend-list">
+                    <div class="recommend-item">
+                        <img src="assert/推荐内容.png" alt="推荐内容">
+                        <div class="recommend-info">
+                            <h5>今日热点话题</h5>
+                            <p>大家都在讨论这个</p>
+                        </div>
+                    </div>
+                    <div class="recommend-item">
+                        <img src="assert/推荐内容.png" alt="推荐内容">
+                        <div class="recommend-info">
+                            <h5>精彩活动推荐</h5>
+                            <p>不容错过的机会</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 中心内容区 -->
+        <div class="content-area">
+            <!-- 主页内容 -->
+            <div id="home-content" class="page-content active">
+                <!-- 动态发布区 -->
+                <div class="post-section">
+                    <div class="post-editor">
+                        <div class="post-header">
+                            <img src="assert/用户头像.png" alt="用户头像">
+                            <textarea placeholder="分享新鲜事..." id="post-content"></textarea>
+                        </div>
+                        <div class="post-tools">
+                            <div class="tool-buttons">
+                                <button class="tool-btn" id="add-image">
+                                    <i class="fas fa-image"></i> 图片
+                                </button>
+                                <button class="tool-btn">
+                                    <i class="fas fa-smile"></i> 表情
+                                </button>
+                                <button class="tool-btn">
+                                    <i class="fas fa-map-marker-alt"></i> 位置
+                                </button>
+                            </div>
+                            <button class="post-btn" id="publish-post">发布</button>
+                        </div>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                </div>
+
+                <!-- 动态信息流 -->
+                <div class="feed-section">
+                    <div class="feed-header">
+                        <h3><i class="fas fa-stream"></i> 最新动态</h3>
+                    </div>
+                    <div class="feed-list" id="feed-list">
+                        <!-- 动态内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 相册内容 -->
+            <div id="album-content" class="page-content">
+                <div class="album-section">
+                    <div class="album-header">
+                        <h3><i class="fas fa-images"></i> 我的相册</h3>
+                        <button class="create-album-btn" id="create-album">
+                            <i class="fas fa-plus"></i> 创建相册
+                        </button>
+                    </div>
+                    
+                    <div class="album-list" id="album-list">
+                        <!-- 相册列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 留言板内容 -->
+            <div id="message-content" class="page-content">
+                <div class="message-section">
+                    <div class="message-header">
+                        <h3><i class="fas fa-comments"></i> 留言板</h3>
+                        <div class="message-stats">
+                            <span>共 <strong id="message-count">0</strong> 条留言</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 留言发布区 -->
+                    <div class="message-editor">
+                        <div class="message-input">
+                            <textarea placeholder="留下你的祝福和问候..." id="message-content-input"></textarea>
+                        </div>
+                        <div class="message-tools">
+                            <button class="message-btn" id="publish-message">
+                                <i class="fas fa-paper-plane"></i> 发表留言
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 留言列表 -->
+                    <div class="message-list" id="message-list">
+                        <!-- 留言内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 图片上传模态框 -->
+    <div class="modal" id="image-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>上传图片</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="file" id="image-upload" accept="image/*" multiple>
+                <div class="upload-preview"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">取消</button>
+                <button class="btn-confirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
